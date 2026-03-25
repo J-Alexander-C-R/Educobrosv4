@@ -1,0 +1,42 @@
+﻿@model Educobrosv4.Models.Pago
+
+<h2>➕ Registrar Pago</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label>Estudiante</label>
+        <select asp-for="EstudianteId" class="form-control">
+            <option value="">-- Seleccionar --</option>
+
+            @foreach (var est in ViewBag.Estudiantes)
+            {
+                <option value="@est.Id">@est.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Concepto</label>
+        <input asp-for="Concepto" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Monto</label>
+        <input asp-for="Monto" class="form-control" type="number" />
+    </div>
+
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input asp-for="Fecha" class="form-control" type="date" />
+    </div>
+
+    <div class="mb-3">
+        <label>Método</label>
+        <input asp-for="Metodo" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">💾 Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+
+</form>

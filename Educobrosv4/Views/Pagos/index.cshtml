@@ -1,0 +1,38 @@
+﻿@model List<Educobrosv4.Models.Pago>
+
+<h2>💰 Lista de Pagos</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">➕ Nuevo Pago</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>Concepto</th>
+            <th>Monto</th>
+            <th>Fecha</th>
+            <th>Método</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var pago in Model)
+    {
+        <tr>
+            <td>@pago.Id</td>
+            <td>@pago.EstudianteId</td>
+            <td>@pago.Concepto</td>
+            <td>RD$ @pago.Monto</td>
+            <td>@pago.Fecha.ToShortDateString()</td>
+            <td>@pago.Metodo</td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@pago.Id"
+                   class="btn btn-danger btn-sm">
+                    🗑️
+                </a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
